@@ -21,6 +21,7 @@ function card(s) {
   const player = playerLink(s.url, s.title);
   const href = player || textFragmentLink(linkify(s.url), s.excerpt);
   if (href) { const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = player ? "Aufnahme anhören (ab dieser Stelle)" : href.startsWith("evernote:") ? "In Evernote öffnen" : href.includes("#:~:text=") ? "Zur Stelle auf der Seite" : "Zur Quelle"; el.append(a); }
+  if (s.noteId) { const n = document.createElement("a"); n.href = "note.html?" + new URLSearchParams({ id: s.noteId, en: s.url }).toString(); n.target = "_blank"; n.rel = "noopener"; n.textContent = "Zur Stelle in der Notiz"; n.style.marginRight = "14px"; el.insertBefore(n, el.lastChild.tagName === "A" ? el.lastChild : null); }
   return el;
 }
 
